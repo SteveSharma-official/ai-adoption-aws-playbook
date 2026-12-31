@@ -1,5 +1,5 @@
 # Runs every lab's proof sequence. Read-only. No secrets used.
-# Status: EXECUTION VALIDATION REQUIRED (not yet run on a hosted runner).
+# First hosted run: 2026-12-31, passed. See docs/validation-status.md.
 # Each action is pinned to a full commit SHA. The version is in the comment beside it.
 name: validate-labs
 on:

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.0 (2026-12-31)
+- Published. The GitHub Actions workflow passed on its first hosted run.
+
 ## 1.0.0-rc2 (2026-12-31)
 - Quick start: one command on each line, because Windows PowerShell 5.1 does not accept `&&`.
 - Evidence hashes now match on Windows. Line endings were changed after the hash was taken.
@@ -12,7 +15,7 @@
 ## 1.0.0-rc1 (2026-12-31)
 - `templates/`: 14 appendices from the book as Markdown.
 - `platform-status.yaml`: AgentCore quarantine (AWS Agent Registry) added in December 2026.
-- `docs/validation-status.md` still lists what has not been tested: AWS itself, Windows and the GitHub Actions workflow.
+- `docs/validation-status.md` still lists what has not been tested: AWS itself, Windows and (at that time) the GitHub Actions workflow.
 
 ## 0.4.0 (2026-12-31)
 - Phase 4: Labs 13.1 (financial services), 14.1 (healthcare), 15.1 (government), 16.1 (plant floor and retail), 17.1 (operating model), 18.1 (portfolio and spend guard) and the capstone, C.1.
