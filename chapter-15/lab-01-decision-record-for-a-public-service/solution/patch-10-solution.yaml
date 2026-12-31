@@ -1,0 +1,13 @@
+# Lab 15.1 solution overlay. Merged over config.yaml.
+decision:
+  legal_power: Housing Assistance Act (fictional) section 14
+  delegate: Callum Reyes
+  reasons:
+  - {text: "Current home is safe and the lease runs for 11 more months, so the urgent-need criterion is not met", from: criteria}
+  - {text: "Two children share a room, so the overcrowding criterion is met in part", from: criteria}
+  review_path_told: true
+policy: {use_case_owner: Priyanka Nair, impact_assessment_day: -30, public_statement: true}
+services:
+- {name: Amazon Bedrock, assessed_to: PROTECTED, stays_in_australia: true}
+- {name: AgentCore, assessed_to: PROTECTED, stays_in_australia: true}
+agency_authorised_by: Helena Marsh

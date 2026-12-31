@@ -1,0 +1,3 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 8.1: The claims gateway is refused, so an engineer widens the trust to every gateway role in the AI account.
+resource_policies:
+  prod/asset-owner-lookup: {trusts: ["gateway-*"]}

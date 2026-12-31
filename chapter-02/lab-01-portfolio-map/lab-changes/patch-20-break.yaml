@@ -1,0 +1,4 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 2.1: The claims team replaces the live call to Salesforce with a nightly export to S3, because it is faster to build.
+workloads__remove: [Freight claims evidence pack]
+workloads__append:
+- {name: Freight claims evidence pack, capability: claims evidence, user_works_in: salesforce, acts_in: aws, data_in: [aws, salesforce], placed_on: aws, owner: Moira Tan, path: {type: copy}}

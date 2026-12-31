@@ -1,0 +1,3 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 0.1: A colleague attaches the AWS managed policy `AmazonS3ReadOnlyAccess` so that "the demo stops failing".
+role:
+  managed_policies: [AmazonS3ReadOnlyAccess]

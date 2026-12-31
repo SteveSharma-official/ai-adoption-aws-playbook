@@ -1,0 +1,14 @@
+# Lab 15.1 Decision Record for a Public Service: starter inputs (synthetic).
+data_level: PROTECTED
+decision:
+  legal_power: null
+  delegate: Assessment unit
+  reasons:
+  - {text: "Priority score 38 out of 100", from: assistant}
+  review_path_told: false
+policy: {use_case_owner: Digital team, impact_assessment_day: 40, go_live_day: 1, public_statement: false}
+services:
+- {name: Amazon Bedrock, assessed_to: PROTECTED, stays_in_australia: false}
+- {name: AgentCore, assessed_to: PROTECTED, stays_in_australia: true}
+- {name: Translation tool, assessed_to: none, stays_in_australia: false}
+agency_authorised_by: null

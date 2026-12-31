@@ -1,0 +1,11 @@
+# Lab 13.1 solution overlay. Merged over config.yaml.
+decision: {decided_by: Ruth Adeyemi, reasons_written_by_person: true}
+agent:
+  output_fields: [Income and payments, Documents received, What is missing]
+privacy_policy: {describes_this_use: true}
+clock: {manual_per_day: 30, fallback_tested: true}
+obligations:
+- {id: o1, rule: National Credit Code s 72, in_plain_words: Answer in writing in time and give reasons for a no, evidence: Clock test and sample letters, owner: Ruth Adeyemi}
+- {id: o2, rule: Privacy Act APP 1.7 to 1.9, in_plain_words: Tell people when a program shapes a significant decision, evidence: Privacy policy section 9, owner: Leo Marchetti}
+- {id: o3, rule: APRA CPS 230, in_plain_words: Keep critical operations going when a supplier fails, evidence: Five-day manual exercise, owner: Ruth Adeyemi}
+- {id: o4, rule: APRA CPS 234, in_plain_words: Protect the information and know who can reach it, evidence: Access tests from Lab 6.1, owner: Amara Singh}

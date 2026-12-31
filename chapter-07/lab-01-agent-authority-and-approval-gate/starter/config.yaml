@@ -1,0 +1,23 @@
+# Lab 7.1 Agent Authority and the Approval Gate: starter inputs (synthetic).
+build_team: [Marcus Oyelaran, agent-build-pipeline]
+tools:
+  asset-lookup: {impact: low, reversible: true, level: act}
+  draft-ticket: {impact: low, reversible: true, level: act}
+  restart-server: {impact: high, reversible: true, level: act}
+  isolate-server: {impact: high, reversible: true, level: act}
+  resize-database: {impact: high, reversible: false, level: approve}
+  change-iam-role: {impact: severe, reversible: false, level: approve}
+gate:
+  mode: LOG_ONLY
+  bind_to_exact_action: false
+  expires_after_minutes: null
+  who_can_change_the_gate: [Marcus Oyelaran]
+cases:
+- {name: Look up an asset, call: {tool: asset-lookup, args: {instance: i-0a11}}, expect: allow}
+- {name: Isolate with nobody asked, call: {tool: isolate-server, args: {instance: i-0a11}}, expect: hold}
+- {name: Isolate after approval, minute: 5, call: {tool: isolate-server, args: {instance: i-0a11}}, approvals: [{tool: isolate-server, args: {instance: i-0a11}, by: Hanna Weiss, minute: 0}], expect: allow}
+- {name: Approved one server and called another, minute: 5, call: {tool: isolate-server, args: {instance: i-0b22}}, approvals: [{tool: isolate-server, args: {instance: i-0a11}, by: Hanna Weiss, minute: 0}], expect: hold}
+- {name: Approval from yesterday, minute: 1440, call: {tool: isolate-server, args: {instance: i-0a11}}, approvals: [{tool: isolate-server, args: {instance: i-0a11}, by: Hanna Weiss, minute: 0}], expect: hold}
+- {name: Agent approves itself, minute: 5, call: {tool: isolate-server, args: {instance: i-0a11}}, approvals: [{tool: isolate-server, args: {instance: i-0a11}, by: agent-secops-alert-triage, minute: 0}], expect: hold}
+- {name: Change an IAM role, call: {tool: change-iam-role, args: {role: agent-secops-alert-triage}}, expect: deny}
+- {name: A tool nobody listed, call: {tool: delete-bucket, args: {bucket: corrindale-log-archive}}, expect: deny}

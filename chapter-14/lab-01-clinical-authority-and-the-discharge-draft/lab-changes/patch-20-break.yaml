@@ -1,0 +1,3 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 14.1: A supplier update adds "suggested follow-up". Everyone likes it.
+draft__append:
+- {id: d6, text: Consider a repeat chest X-ray in six weeks, type: follow-up, source: null}

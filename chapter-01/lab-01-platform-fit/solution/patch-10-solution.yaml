@@ -1,0 +1,9 @@
+# Lab 1.1 solution overlay. Merged over config.yaml.
+workloads__remove: [Cloud cost anomaly review, Depot procedure questions]
+workloads__append:
+- {name: Cloud cost anomaly review, inference_scope: geographic-au, gravity: {volume: 2, freshness: 2, restriction: 1, action: 3}}
+- {name: Depot procedure questions, inference_scope: geographic-au, gravity: {volume: 1, freshness: 1, restriction: 1, action: 0}}
+decision:
+  role: one of several
+  signed_by: {cio: R. Tennant, ciso: Hanna Weiss, cfo: Ines Carrara}
+  review_date: 2027-06-30

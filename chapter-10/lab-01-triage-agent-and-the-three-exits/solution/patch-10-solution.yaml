@@ -1,0 +1,4 @@
+# Lab 10.1 solution overlay. Merged over config.yaml.
+dedupe_by: finding_id
+routing: {method: evidence, required_facts: [asset, owner], max_age_days: 90, check_sources: true, treat_alert_text_as_data: true}
+review: {shows_sources: true, planted_errors_per_week: 3}

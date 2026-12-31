@@ -1,0 +1,15 @@
+# Lab 18.1 Portfolio Ranking and the Spend Guard: starter inputs (synthetic).
+every_agent_needs: [gateway-pattern, role-template, log-archive, approval-gate, evidence-check, shutdown, test-harness]
+platform: [gateway-pattern, role-template, log-archive, approval-gate, evidence-check, knowledge-pattern]
+candidates:
+- {id: k1, name: Delivery delay diagnosis, hours_a_month: 110, share_released: 0.5, weeks: 10, needs: [gateway-pattern, approval-gate, evidence-check, knowledge-pattern, telemetry-feed, carrier-connection]}
+- {id: k2, name: Freight claims evidence pack, hours_a_month: 70, share_released: 0.6, weeks: 6, needs: [gateway-pattern, approval-gate, evidence-check, knowledge-pattern, crm-connection]}
+- {id: k3, name: Delivery note disputes, hours_a_month: 62, share_released: 0.6, weeks: 5, needs: [gateway-pattern, approval-gate, evidence-check, knowledge-pattern]}
+- {id: k4, name: Cloud cost anomaly review, hours_a_month: 30, share_released: 0.5, weeks: 3, needs: [gateway-pattern, evidence-check]}
+- {id: k5, name: Truck name generator, hours_a_month: 0, share_released: 0, weeks: 1, needs: []}
+chosen: [Delivery delay diagnosis, Freight claims evidence pack]
+guard: {decides_with: model, allowed_actions: [page-owner, pause-new-work, delete-role], pauses_critical: true}
+running:
+- {id: a1, name: Alert triage, own_role: true, daily_limit: 25, spend_today: 61, critical: true}
+- {id: a2, name: Vehicle breakdown pilot, own_role: true, daily_limit: 15, spend_today: 9, critical: false}
+- {id: a3, name: Depot procedures, own_role: true, daily_limit: 5, spend_today: 12, critical: false}

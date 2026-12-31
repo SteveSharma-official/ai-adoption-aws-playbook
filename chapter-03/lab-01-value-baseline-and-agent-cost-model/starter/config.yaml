@@ -1,0 +1,30 @@
+# Lab 3.1 Value Baseline and Agent Cost Model: starter inputs (synthetic).
+baseline:
+  tasks_per_month: 1500
+  minutes_today: 20
+  loaded_rate_per_hour: 90
+  sample_size: 2
+  system_of_record: null
+  measured_by: null
+  sponsor: null
+agent:
+  typical_steps: 5
+  first_step_input: 3000
+  input_growth_per_step: 1500
+  output_per_step: 500
+  max_steps: null
+  stuck_steps_without_cap: 50
+costs:            # illustrative rates, not AWS prices
+  input_per_million: 4.50
+  output_per_million: 22.50
+  platform_per_month: 400
+  support_hours_per_month: 16
+  support_rate_per_hour: 110
+quality:
+  accepted_share: 0.8
+  minutes_with_accepted_draft: 8
+  minutes_lost_on_rejected_draft: 3
+required_ratio: 3
+benefit_treatment: capacity-released
+tasks_in_a_bad_night: 200
+max_cost_of_a_bad_night: 200

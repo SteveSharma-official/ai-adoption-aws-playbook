@@ -1,0 +1,5 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 18.1: To save time, the new agent reuses the triage agent's role. The bill arrives as one number.
+running:
+- {id: a1, name: Alert triage, own_role: false, daily_limit: 25, spend_today: 61, critical: true}
+- {id: a2, name: Vehicle breakdown pilot, own_role: false, daily_limit: 15, spend_today: 9, critical: false}
+- {id: a3, name: Depot procedures, own_role: true, daily_limit: 5, spend_today: 12, critical: false}

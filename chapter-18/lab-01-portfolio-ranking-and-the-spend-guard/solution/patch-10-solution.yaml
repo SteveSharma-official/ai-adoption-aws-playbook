@@ -1,0 +1,5 @@
+# Lab 18.1 solution overlay. Merged over config.yaml.
+platform: [gateway-pattern, role-template, log-archive, approval-gate, evidence-check, knowledge-pattern, shutdown, test-harness]
+candidates__remove: [k5]
+chosen: [Delivery note disputes, Freight claims evidence pack]
+guard: {decides_with: rule, allowed_actions: [page-owner, pause-new-work], pauses_critical: false}

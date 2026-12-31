@@ -1,0 +1,16 @@
+# Lab C.1 The Whole File: starter inputs (synthetic).
+today: 90
+evidence:
+- {from: Lab 2.1, what: Placed on AWS by the routing rule, done: true, owner: R. Tennant}
+- {from: Lab 3.1, what: Baseline and cost of a bad night, done: true, owner: Ines Carrara, says: {step_cap: 10}}
+- {from: Lab 4.1, what: Rung chosen and lower rungs rejected, done: true, owner: Marcus Oyelaran}
+- {from: Lab 5.1, what: Architecture with a role on every arrow, done: true, owner: Marcus Oyelaran, says: {step_cap: 10, policy_mode: ENFORCE}}
+- {from: Lab 6.1, what: Wrong-person test, done: true, owner: Hanna Weiss, good_until: 200}
+- {from: Lab 7.1, what: Authority matrix and gate, done: true, owner: Dale Pruett, says: {policy_mode: ENFORCE}}
+- {from: Lab 8.1, what: Ten access tests, done: true, owner: Hanna Weiss, good_until: 60}
+- {from: Lab 10.1, what: Three exits tested, done: true, owner: Workshop team}
+- {from: Lab 11.1, what: Results against go and stop lines, done: true, owner: Dale Pruett}
+- {from: Lab 12.1, what: Test set and shutdown drill, done: false, owner: Hanna Weiss, says: {quiet_after_seconds: 47}}
+- {from: Lab 16.1, what: No path into the workshop systems, done: true, owner: Hanna Weiss}
+- {from: Lab 17.1, what: Owners and a rehearsed runbook, done: false, owner: Marcus Oyelaran}
+decision: {call: go, first_thing_to_watch: null}

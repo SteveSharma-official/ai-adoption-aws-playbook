@@ -1,0 +1,18 @@
+# AWS service status used by Lab 4.1. Read from public sources on 31 December 2026. Re-check before you rely on it.
+checked: 2026-12-31
+services:
+  aws-quick: {status: current, note: "Renamed from Amazon Quick on 9 November 2026; launched October 2025 as Amazon Quick Suite"}
+  amazon-q-business: {status: closed-to-new-customers, note: "Closed to new customers at the end of July 2026", use_instead: aws-quick}
+  amazon-kendra: {status: closed-to-new-customers, note: "Closed to new customers at the end of July 2026", use_instead: bedrock-knowledge-bases}
+  bedrock-inference: {status: current}
+  bedrock-knowledge-bases: {status: current}
+  bedrock-agents-classic: {status: closed-to-new-customers, note: "Closed to accounts without recent use since 30 July 2026; model catalogue frozen", use_instead: agentcore}
+  agentcore: {status: current, regions_note: "Harness, runtime, gateway, identity, policy, memory and evaluations are listed for Sydney. Melbourne is not listed", note: "Generally available since October 2025; Policy since March 2026; Harness since June 2026"}
+  agent-registry-quarantine: {status: current, note: "Added December 2026. Refuses new calls to an auto-detected agent runtime and stops its live sessions. Drill it before you rely on it"}
+  q-developer-ide: {status: end-of-support-announced, note: "IDE plugins and paid plans end on 30 April 2027", use_instead: kiro}
+  kiro: {status: current}
+  sagemaker-ai-endpoint: {status: current, note: "Real-time inference. Check that the GPU instance type is offered for endpoints in your Region"}
+  sagemaker-model-monitor: {status: closed-to-new-customers, note: "Closed to new customers since 30 July 2026, with several other SageMaker AI features", use_instead: "an open-source monitor with CloudWatch"}
+  bedrock-custom-model-import: {status: current, regions: [us-east-1, us-east-2, us-west-2, eu-central-1], note: "Fixed list of model families. Not offered in Australia"}
+  aws-ai-factories: {status: current, note: "AWS-run infrastructure in the customer's data centre. A location choice, not a rung"}
+  ec2-gpu: {status: current, note: "GPU families differ by Region. Check the instance type and your quota"}

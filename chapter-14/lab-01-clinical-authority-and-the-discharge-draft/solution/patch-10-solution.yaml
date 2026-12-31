@@ -1,0 +1,8 @@
+# Lab 14.1 solution overlay. Merged over config.yaml.
+draft:
+- {id: d1, text: Admitted with pneumonia, type: diagnosis, source: r1}
+- {id: d2, text: No known allergies, type: allergy, source: r2}
+- {id: d3, text: Chest drain inserted on day 2 and removed on day 4, type: procedure, source: r3}
+- {id: d4, text: "Doxycycline 100 mg twice a day, 3 days left", type: treatment, source: r4}
+- {id: d5, text: See the GP in one week, type: follow-up, source: r5}
+signing: {agent_can_write_to_record: false, shows_source_beside_line: true, signed_by: Dr Sunita Rao}

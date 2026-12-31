@@ -1,0 +1,8 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 4.1: A contractor proposes the original Bedrock Agents service, because the tutorial used it.
+workloads__remove: [Security alert triage]
+workloads__append:
+- name: Security alert triage
+  needs: {takes_actions: true}
+  rung: integrate
+  services: [bedrock-agents-classic]
+  signed_by: {architect: Marcus Oyelaran, security: Hanna Weiss}

@@ -1,0 +1,4 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 11.1: On day 84 the accepted share is 66 per cent. Somebody lowers the go line from 75 to 60, "to reflect what we have learned".
+lines:
+  measures:
+    accepted_share_pct: {go: 60, changed: [{day: 84, was: 75}]}

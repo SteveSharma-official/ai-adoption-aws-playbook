@@ -1,0 +1,2 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 16.1: The agent would like the latest temperature reading, so somebody lets it ask the plant network directly.
+plant: {data_path: two-way}

@@ -1,0 +1,16 @@
+# Lab 1.1 Platform Fit: starter inputs (synthetic).
+workloads:
+- {name: Security alert triage, inference_scope: geographic-au, gravity: {volume: 2, freshness: 3, restriction: 2, action: 3}}
+- {name: Delivery delay diagnosis, inference_scope: geographic-au, gravity: {volume: 3, freshness: 3, restriction: 1, action: 2}}
+- {name: Vehicle breakdown work orders, inference_scope: geographic-au, gravity: {volume: 2, freshness: 3, restriction: 1, action: 3}}
+- {name: Freight claims evidence pack, inference_scope: geographic-au, gravity: {volume: 2, freshness: 1, restriction: 3, action: 2}}
+- {name: Cloud cost anomaly review, inference_scope: geographic-au, gravity: {}}
+- {name: Depot procedure questions, inference_scope: geographic-au, gravity: {}}
+- {name: Meeting summaries, inference_scope: not-on-aws, gravity: {volume: 0, freshness: 1, restriction: 1, action: 0}}
+- {name: Customer case replies, inference_scope: not-on-aws, gravity: {volume: 1, freshness: 1, restriction: 1, action: 0}}
+- {name: Tender drafting, inference_scope: not-on-aws, gravity: {volume: 0, freshness: 0, restriction: 1, action: 0}}
+- {name: Leave policy questions, inference_scope: not-on-aws, gravity: {volume: 0, freshness: 0, restriction: 1, action: 0}}
+decision:
+  role: strategic standard
+  signed_by: {cio: null, ciso: null, cfo: null}
+  review_date: null

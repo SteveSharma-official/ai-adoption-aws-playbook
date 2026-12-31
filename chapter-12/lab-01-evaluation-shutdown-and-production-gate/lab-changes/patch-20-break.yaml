@@ -1,0 +1,4 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 12.1: The table of session IDs is removed to simplify the design, and the shutdown goes back to disabling the trigger.
+shutdown:
+  steps: [stop-new-work]
+  session_ids_recorded: false

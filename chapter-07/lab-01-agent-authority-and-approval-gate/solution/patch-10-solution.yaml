@@ -1,0 +1,10 @@
+# Lab 7.1 solution overlay. Merged over config.yaml.
+tools:
+  restart-server: {level: approve}
+  isolate-server: {level: approve}
+  change-iam-role: {level: never}
+gate:
+  mode: ENFORCE
+  bind_to_exact_action: true
+  expires_after_minutes: 30
+  who_can_change_the_gate: [Hanna Weiss]

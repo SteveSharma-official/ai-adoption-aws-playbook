@@ -1,0 +1,11 @@
+# Lab 11.1 solution overlay. Merged over config.yaml.
+charter: {sponsor: Dale Pruett, baseline_set_by: Ines Carrara, baseline_signed_day: -7, meeting_booked: true, max_extensions: 1}
+lines:
+  measures:
+    minutes_per_alert: {stop: 15}
+    accepted_share_pct: {stop: 50}
+    value_ratio: {stop: 1.5}
+phases:
+- {id: p1, days: 1 to 30, name: Build, who_sees_it: The build team, exit_test: All nine cases in Lab 10.1 take the right exit}
+- {id: p2, days: 31 to 60, name: Shadow, who_sees_it: Two analysts after they have decided, exit_test: 300 alerts compared and no missed incident}
+- {id: p3, days: 61 to 90, name: Limited live, who_sees_it: One shift, exit_test: The gate in Lab 12.1}

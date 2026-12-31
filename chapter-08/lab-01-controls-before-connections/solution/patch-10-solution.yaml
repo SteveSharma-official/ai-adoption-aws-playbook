@@ -1,0 +1,25 @@
+# Lab 8.1 solution overlay. Merged over config.yaml.
+scp:
+- {effect: allow, actions: ["*"], resources: ["*"]}
+- {effect: deny, actions: ["bedrock:*", "bedrock-agentcore:*"], resources: ["*"], unless_region_in: [ap-southeast-2, ap-southeast-4]}
+- {effect: deny, actions: ["bedrock-agentcore:UpdateGateway"], resources: ["*"]}
+roles:
+  agent-secops-alert-triage:
+    boundary:
+    - {effect: allow, actions: ["bedrock:InvokeModel", "bedrock-agentcore:InvokeGateway"], resources: ["*"]}
+    policy:
+    - {effect: allow, actions: ["bedrock:InvokeModel"], resources: [model/approved-au-profile]}
+    - {effect: allow, actions: ["bedrock-agentcore:InvokeGateway"], resources: [gateway/secops-tools]}
+  gateway-secops-tools:
+    boundary:
+    - {effect: allow, actions: ["lambda:InvokeFunction"], resources: ["*"]}
+    policy:
+    - {effect: allow, actions: ["lambda:InvokeFunction"], resources: [prod/asset-owner-lookup]}
+resource_policies:
+  prod/asset-owner-lookup: {trusts: [gateway-secops-tools]}
+catalogue:
+- {asi: ASI01, control: A hijacked agent still meets the gateway and the gate, owner: Hanna Weiss, proved_by: "Lab 7.1, cases 2 and 8"}
+- {asi: ASI02, control: Gateway refuses unlisted tools, owner: Marcus Oyelaran, proved_by: "Lab 7.1, case 8"}
+- {asi: ASI03, control: One role per agent and per gateway with a boundary, owner: Hanna Weiss, proved_by: "Lab 8.1, requests 2, 3, 7 and 10"}
+- {asi: ASI08, control: Step cap and token alarm, owner: Marcus Oyelaran, proved_by: "Labs 3.1 and 5.1"}
+- {asi: ASI09, control: Approval bound to one exact action, owner: Hanna Weiss, proved_by: "Lab 7.1, case 4"}

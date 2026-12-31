@@ -1,0 +1,4 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 1.1: To save money, someone switches the claims workload to a global inference profile. The console still says Sydney.
+workloads__remove: [Freight claims evidence pack]
+workloads__append:
+- {name: Freight claims evidence pack, inference_scope: global, gravity: {volume: 2, freshness: 1, restriction: 3, action: 2}}

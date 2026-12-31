@@ -1,0 +1,17 @@
+# Lab 13.1 Accountable Decisions in Financial Services: starter inputs (synthetic).
+decision:
+  what: Whether to vary a loan for a customer in hardship
+  decided_by: Credit team
+  reasons_written_by_person: false
+  uses_personal_information: true
+  significant_effect: true
+  ai_output_is_key_factor: true
+agent:
+  output_fields: [Income and payments, Documents received, What is missing, Hardship score, Recommended outcome]
+privacy_policy: {describes_this_use: false}
+clock: {limit_days: 21, usual_days: 9, arrivals_per_day: 40, with_agent_per_day: 55, manual_per_day: 12, outage_days: 5, fallback_tested: false}
+obligations:
+- {id: o1, rule: National Credit Code s 72, in_plain_words: Answer in writing in time and give reasons for a no, evidence: null, owner: null}
+- {id: o2, rule: Privacy Act APP 1.7 to 1.9, in_plain_words: Tell people when a program shapes a significant decision, evidence: null, owner: null}
+- {id: o3, rule: APRA CPS 230, in_plain_words: Keep critical operations going when a supplier fails, evidence: null, owner: Compliance team}
+- {id: o4, rule: APRA CPS 234, in_plain_words: Protect the information and know who can reach it, evidence: null, owner: null}

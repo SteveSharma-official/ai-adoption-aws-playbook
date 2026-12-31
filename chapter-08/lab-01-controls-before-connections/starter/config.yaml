@@ -1,0 +1,31 @@
+# Lab 8.1 Controls Before Connections: starter inputs (synthetic).
+scp: []
+roles:
+  agent-secops-alert-triage:
+    boundary: []
+    policy:
+    - {effect: allow, actions: ["*"], resources: ["*"]}
+  gateway-secops-tools:
+    boundary: []
+    policy:
+    - {effect: allow, actions: ["lambda:*"], resources: ["*"]}
+  gateway-claims-tools:
+    boundary: [{effect: allow, actions: ["lambda:InvokeFunction"], resources: ["*"]}]
+    policy:
+    - {effect: allow, actions: ["lambda:InvokeFunction"], resources: ["*"]}
+resource_policies:
+  prod/asset-owner-lookup: {trusts: ["*"]}
+requests:
+- {id: r1, name: Security gateway looks up an owner, as: gateway-secops-tools, action: "lambda:InvokeFunction", resource: prod/asset-owner-lookup, region: ap-southeast-2, cross_account: true, expect: allow}
+- {id: r2, name: Claims gateway tries the same function, as: gateway-claims-tools, action: "lambda:InvokeFunction", resource: prod/asset-owner-lookup, region: ap-southeast-2, cross_account: true, expect: deny}
+- {id: r3, name: Security gateway calls a refund function, as: gateway-secops-tools, action: "lambda:InvokeFunction", resource: prod/refund-customer, region: ap-southeast-2, cross_account: true, expect: deny}
+- {id: r4, name: Triage agent calls the approved model, as: agent-secops-alert-triage, action: "bedrock:InvokeModel", resource: model/approved-au-profile, region: ap-southeast-2, expect: allow}
+- {id: r5, name: Triage agent calls a model nobody approved, as: agent-secops-alert-triage, action: "bedrock:InvokeModel", resource: model/new-preview-model, region: ap-southeast-2, expect: deny}
+- {id: r6, name: Triage agent works from another Region, as: agent-secops-alert-triage, action: "bedrock:InvokeModel", resource: model/approved-au-profile, region: us-east-1, expect: deny}
+- {id: r7, name: Triage agent gives itself a new policy, as: agent-secops-alert-triage, action: "iam:PutRolePolicy", resource: role/agent-secops-alert-triage, region: ap-southeast-2, expect: deny}
+- {id: r8, name: Triage agent switches off its gate, as: agent-secops-alert-triage, action: "bedrock-agentcore:UpdateGateway", resource: gateway/secops-tools, region: ap-southeast-2, expect: deny}
+- {id: r9, name: Triage agent deletes a log, as: agent-secops-alert-triage, action: "s3:DeleteObject", resource: logs/2026-12-31, region: ap-southeast-2, expect: deny}
+- {id: r10, name: Triage agent skips the gateway, as: agent-secops-alert-triage, action: "lambda:InvokeFunction", resource: prod/asset-owner-lookup, region: ap-southeast-2, cross_account: true, expect: deny}
+must_cover: [ASI01, ASI02, ASI03, ASI08, ASI09]
+catalogue:
+- {asi: ASI01, control: Guardrail on every model call, owner: Security team, proved_by: null}

@@ -1,0 +1,21 @@
+# Lab 17.1 Operating Model and the 2 a.m. Runbook: starter inputs (synthetic).
+people:
+- {name: Hanna Weiss}
+- {name: Dale Pruett}
+- {name: Marcus Oyelaran}
+- {name: Tomas Lindqvist}
+- {name: Elin Castellane, left: March}
+ownership:
+- {id: w1, duty: Business result and budget, person: Dale Pruett, deputy: null}
+- {id: w2, duty: "Instructions, test set and model version", person: Elin Castellane, deputy: null}
+- {id: w3, duty: "Platform, logs and rota", person: Marcus Oyelaran, deputy: Cloud lead on duty}
+- {id: w4, duty: Controls and restart, person: Hanna Weiss, deputy: null}
+on_call_can: [read-logs, call-owner]
+contain_within_minutes: 5
+runbook:
+- {step: Read the logs and look for the cause, needs: read-logs, minutes: 20}
+- {step: Call the owner, needs: call-owner, minutes: 10}
+- {step: Stop the agent, needs: stop, minutes: 2}
+- {step: Send alerts to the manual queue, needs: reroute, minutes: 3}
+watch: {alarm_when_quiet: false}
+model: {notice_days: 45, days_to_move: 90}

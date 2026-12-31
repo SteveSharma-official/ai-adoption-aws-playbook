@@ -1,0 +1,7 @@
+# Lab 2.1 solution overlay. Merged over config.yaml.
+workloads__remove: [Freight claims evidence pack, Cloud cost anomaly review, Depot helper bot, Leave policy questions]
+workloads__append:
+- {name: Freight claims evidence pack, capability: claims evidence, user_works_in: salesforce, acts_in: aws, data_in: [aws, salesforce], placed_on: aws, owner: Moira Tan, path: {type: call}}
+- {name: Cloud cost anomaly review, capability: cost review, user_works_in: aws, acts_in: aws, data_in: [aws], placed_on: aws, owner: Ines Carrara}
+- {name: Depot helper bot, capability: depot procedures, user_works_in: aws, acts_in: null, data_in: [aws], placed_on: aws, owner: Marcus Oyelaran, status: retire}
+- {name: Leave policy questions, capability: leave policy, user_works_in: microsoft-365, acts_in: null, data_in: [microsoft-365], placed_on: microsoft-365, owner: Joel Abara}

@@ -1,0 +1,17 @@
+# Lab 9.1 Process Discovery: starter inputs (synthetic).
+process:
+  name: Month-end freight charges
+  owner: Finance team
+  cases_watched: 3
+  steps:
+  - {id: s1, name: Copy delivery charges into finance, kind: copy, hours: 90, fix: agent}
+  - {id: s2, name: Correct missing customer codes, kind: bad-input, hours: 52, fix: agent}
+  - {id: s3, name: Apply rates that changed mid-month, kind: fixed-rule, hours: 16, fix: agent}
+  - {id: s4, name: Settle disputes from delivery notes, kind: judgement, hours: 62, fix: agent}
+  - {id: s5, name: Wait for the other team to finish, kind: wait, hours: 28, fix: null}
+candidates:
+- {id: c1, name: Delivery note disputes, hours_a_month: 62, pain: 3, data_ready: 2, clear_finish: 3, person_decides: 3}
+- {id: c2, name: Vehicle breakdown work orders, hours_a_month: 45, pain: 3, data_ready: 3, clear_finish: 3, person_decides: 3}
+- {id: c3, name: Freight claims evidence pack, hours_a_month: 70, pain: 2, data_ready: 2, clear_finish: 3, person_decides: 3}
+- {id: c4, name: Social media post writer, hours_a_month: null, pain: 0, data_ready: 1, clear_finish: 1, person_decides: null}
+next_pilot: {name: Social media post writer, starts_after: null}

@@ -1,0 +1,11 @@
+# Lab 5.1 solution overlay. Merged over config.yaml.
+components__remove: [triage-agent, runbook-index]
+components__append:
+- {name: triage-agent, kind: agent, service: AgentCore harness, run_by: aws}
+- {name: runbook-index, kind: data, service: Bedrock Managed Knowledge Base, run_by: aws}
+connections__remove: [gateway-asset, search-index]
+connections__append:
+- {id: gateway-asset, from: tool-gateway, to: asset-lookup, role: gateway-secops-tools}
+- {id: search-index, from: search-runbooks, to: runbook-index, role: tool-search-runbooks}
+logs: {account: corrindale-log-archive, decisions: true}
+first_loop: {max_steps: 8}

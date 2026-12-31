@@ -1,0 +1,4 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 6.1: The front-end team sends the user groups in the request body, because it is simpler than passing the sign-in token through.
+access_mode: caller-supplied
+tests__append:
+- {query: Which credentials were exposed in the incident, request: {signed_in_as: contractor@corrindale.example, claims_groups: [security]}}

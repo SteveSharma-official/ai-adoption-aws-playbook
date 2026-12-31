@@ -1,0 +1,182 @@
+[
+  {
+    "id": "0.1",
+    "title": "Starting Assessment",
+    "folder": "chapter-00/lab-01-starting-assessment",
+    "level": 1,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "broad-managed-policy"
+  },
+  {
+    "id": "1.1",
+    "title": "Platform Fit",
+    "folder": "chapter-01/lab-01-platform-fit",
+    "level": 1,
+    "effort": "60 minutes",
+    "live": false,
+    "break_rule": "inference-leaves-the-boundary"
+  },
+  {
+    "id": "2.1",
+    "title": "Enterprise AI Portfolio Map",
+    "folder": "chapter-02/lab-01-portfolio-map",
+    "level": 3,
+    "effort": "60 minutes",
+    "live": false,
+    "break_rule": "copy-without-an-owner"
+  },
+  {
+    "id": "3.1",
+    "title": "Value Baseline and Agent Cost Model",
+    "folder": "chapter-03/lab-01-value-baseline-and-agent-cost-model",
+    "level": 5,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "no-step-cap"
+  },
+  {
+    "id": "4.1",
+    "title": "AWS Decision Ladder",
+    "folder": "chapter-04/lab-01-decision-ladder",
+    "level": 2,
+    "effort": "45 to 60 minutes",
+    "live": false,
+    "break_rule": "service-closed"
+  },
+  {
+    "id": "5.1",
+    "title": "Reference Architecture and First Loop",
+    "folder": "chapter-05/lab-01-reference-architecture-and-first-loop",
+    "level": 2,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "agent-bypasses-gateway"
+  },
+  {
+    "id": "6.1",
+    "title": "Data Exposure and Permission-Aware Retrieval",
+    "folder": "chapter-06/lab-01-data-exposure-and-permission-aware-retrieval",
+    "level": 4,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "caller-chooses-identity"
+  },
+  {
+    "id": "7.1",
+    "title": "Agent Authority and the Approval Gate",
+    "folder": "chapter-07/lab-01-agent-authority-and-approval-gate",
+    "level": 4,
+    "effort": "90 minutes",
+    "live": false,
+    "break_rule": "approval-not-bound"
+  },
+  {
+    "id": "8.1",
+    "title": "Controls Before Connections",
+    "folder": "chapter-08/lab-01-controls-before-connections",
+    "level": 4,
+    "effort": "90 minutes",
+    "live": false,
+    "break_rule": "trust-too-wide"
+  },
+  {
+    "id": "9.1",
+    "title": "Process Discovery",
+    "folder": "chapter-09/lab-01-process-discovery",
+    "level": 1,
+    "effort": "60 minutes",
+    "live": false,
+    "break_rule": "agent-for-the-wrong-work"
+  },
+  {
+    "id": "10.1",
+    "title": "Triage Agent and the Three Exits",
+    "folder": "chapter-10/lab-01-triage-agent-and-the-three-exits",
+    "level": 3,
+    "effort": "90 minutes",
+    "live": false,
+    "break_rule": "model-marks-its-own-work"
+  },
+  {
+    "id": "11.1",
+    "title": "The 90-Day Pilot",
+    "folder": "chapter-11/lab-01-the-90-day-pilot",
+    "level": 5,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "line-moved"
+  },
+  {
+    "id": "12.1",
+    "title": "Evaluation, Shutdown and the Production Gate",
+    "folder": "chapter-12/lab-01-evaluation-shutdown-and-production-gate",
+    "level": 5,
+    "effort": "90 minutes",
+    "live": false,
+    "break_rule": "running-sessions-survive"
+  },
+  {
+    "id": "13.1",
+    "title": "Accountable Decisions in Financial Services",
+    "folder": "chapter-13/lab-01-accountable-decisions-in-financial-services",
+    "level": 6,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "disclosure-missing"
+  },
+  {
+    "id": "14.1",
+    "title": "Clinical Authority and the Discharge Draft",
+    "folder": "chapter-14/lab-01-clinical-authority-and-the-discharge-draft",
+    "level": 4,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "medical-device-function"
+  },
+  {
+    "id": "15.1",
+    "title": "Decision Record for a Public Service",
+    "folder": "chapter-15/lab-01-decision-record-for-a-public-service",
+    "level": 6,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "reason-is-the-score"
+  },
+  {
+    "id": "16.1",
+    "title": "Plant Floor and Customer Promises",
+    "folder": "chapter-16/lab-01-plant-floor-and-customer-promises",
+    "level": 4,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "path-into-plant"
+  },
+  {
+    "id": "17.1",
+    "title": "Operating Model and the 2 a.m. Runbook",
+    "folder": "chapter-17/lab-01-operating-model-and-the-2am-runbook",
+    "level": 6,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "on-call-cannot-stop"
+  },
+  {
+    "id": "18.1",
+    "title": "Portfolio Ranking and the Spend Guard",
+    "folder": "chapter-18/lab-01-portfolio-ranking-and-the-spend-guard",
+    "level": 6,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "cost-without-a-name"
+  },
+  {
+    "id": "C.1",
+    "title": "The Whole File",
+    "folder": "capstone/lab-01-the-whole-file",
+    "level": 6,
+    "effort": "60 to 90 minutes",
+    "live": false,
+    "break_rule": "documents-disagree"
+  }
+]

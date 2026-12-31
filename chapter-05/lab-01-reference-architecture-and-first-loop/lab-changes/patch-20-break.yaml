@@ -1,0 +1,3 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 5.1: To shave some latency, a developer connects the agent straight to the asset register.
+connections__append:
+- {id: shortcut, from: triage-agent, to: asset-lookup, role: agent-secops-alert-triage}

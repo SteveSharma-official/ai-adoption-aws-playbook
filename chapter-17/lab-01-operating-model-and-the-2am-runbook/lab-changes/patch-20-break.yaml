@@ -1,0 +1,2 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 17.1: An access review finds that on-call staff can stop a production agent, and removes the permission.
+on_call_can: [read-logs, call-owner, reroute]

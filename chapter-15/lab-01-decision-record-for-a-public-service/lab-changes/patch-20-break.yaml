@@ -1,0 +1,4 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 15.1: The backlog is growing, so staff begin to paste the assistant's priority score into the reasons box.
+decision:
+  reasons:
+  - {text: "Priority score 38 out of 100", from: assistant}

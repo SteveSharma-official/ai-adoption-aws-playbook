@@ -1,0 +1,2 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 10.1: The evidence checks send "too many" alerts to people, so somebody goes back to asking the model how sure it is.
+routing: {method: model-confidence}

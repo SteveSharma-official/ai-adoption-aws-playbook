@@ -1,0 +1,12 @@
+# Lab 9.1 solution overlay. Merged over config.yaml.
+process:
+  owner: Ines Carrara
+  cases_watched: 40
+  steps:
+  - {id: s1, name: Copy delivery charges into finance, kind: copy, hours: 90, fix: integration}
+  - {id: s2, name: Correct missing customer codes, kind: bad-input, hours: 52, fix: fix-at-source}
+  - {id: s3, name: Apply rates that changed mid-month, kind: fixed-rule, hours: 16, fix: rule}
+  - {id: s4, name: Settle disputes from delivery notes, kind: judgement, hours: 62, fix: agent, human_decides: "Accept, change or reject the proposed settlement"}
+  - {id: s5, name: Wait for the other team to finish, kind: wait, hours: 28, fix: redesign}
+candidates__remove: [c4]
+next_pilot: {name: Vehicle breakdown work orders, starts_after: "Alert triage agent passes the gate in Chapter 12"}

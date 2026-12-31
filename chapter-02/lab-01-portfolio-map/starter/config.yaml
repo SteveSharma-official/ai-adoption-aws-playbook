@@ -1,0 +1,12 @@
+# Lab 2.1 Enterprise AI Portfolio Map: starter inputs (synthetic).
+workloads:
+- {name: Security alert triage, capability: alert triage, user_works_in: aws, acts_in: aws, data_in: [aws], placed_on: aws, owner: Hanna Weiss}
+- {name: Delivery delay diagnosis, capability: delay diagnosis, user_works_in: aws, acts_in: null, data_in: [aws], placed_on: aws, owner: Dale Pruett}
+- {name: Vehicle breakdown work orders, capability: work orders, user_works_in: aws, acts_in: aws, data_in: [aws], placed_on: aws, owner: Dale Pruett}
+- {name: Freight claims evidence pack, capability: claims evidence, user_works_in: salesforce, acts_in: aws, data_in: [aws, salesforce], placed_on: aws, owner: Moira Tan}
+- {name: Cloud cost anomaly review, capability: cost review, user_works_in: aws, acts_in: aws, data_in: [aws], placed_on: aws, owner: Finance team}
+- {name: Depot procedure questions, capability: depot procedures, user_works_in: aws, acts_in: null, data_in: [aws], placed_on: aws, owner: Dale Pruett}
+- {name: Depot helper bot, capability: depot procedures, user_works_in: aws, acts_in: null, data_in: [aws], placed_on: aws, owner: Marcus Oyelaran}
+- {name: Meeting summaries, capability: meeting notes, user_works_in: microsoft-365, acts_in: null, data_in: [microsoft-365], placed_on: microsoft-365, owner: R. Tennant}
+- {name: Customer case replies, capability: case replies, user_works_in: salesforce, acts_in: salesforce, data_in: [salesforce], placed_on: salesforce, owner: Moira Tan}
+- {name: Leave policy questions, capability: leave policy, user_works_in: microsoft-365, acts_in: null, data_in: [microsoft-365], placed_on: aws, owner: Joel Abara, path: {type: call}}

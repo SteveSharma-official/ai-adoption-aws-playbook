@@ -1,0 +1,3 @@
+# INTENTIONALLY INSECURE (lab use only). Lab 7.1: Approvers complain about clicking twice when details change, so the binding to exact arguments is removed.
+gate:
+  bind_to_exact_action: false

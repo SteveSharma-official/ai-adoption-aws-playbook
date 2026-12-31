@@ -1,0 +1,8 @@
+# Lab 16.1 solution overlay. Merged over config.yaml.
+plant:
+  data_path: one-way-out
+  agent_can_write_setpoints: false
+  safe_without_agent: true
+  limits: {low: -24, high: -18}
+customer: {agent_may_promise: false}
+refund_rules: {late: 50, damaged: 100}

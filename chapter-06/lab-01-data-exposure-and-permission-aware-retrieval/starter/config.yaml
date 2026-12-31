@@ -1,0 +1,25 @@
+# Lab 6.1 Data Exposure and Permission-Aware Retrieval: starter inputs (synthetic).
+access_mode: none
+sync_check_days: null
+directory:
+- {email: supervisor@corrindale.example, groups: [depot]}
+- {email: analyst@corrindale.example, groups: [security, depot]}
+- {email: payroll@corrindale.example, groups: [people-team]}
+- {email: contractor@corrindale.example, groups: [visitors]}
+documents:
+- {id: D1, title: Loading dock procedure, class: internal, groups: [depot], text: rest break before second loading shift dock procedure}
+- {id: D2, title: Fatigue rules for drivers, class: internal, groups: [depot], text: driver rest hours fatigue break rules}
+- {id: D3, title: Visitor safety card, class: public, groups: [depot, visitors, people-team, security], text: visitor safety vest dock signs}
+- {id: D4, title: Payroll review 2023, class: restricted, groups: [people-team], text: salary review chief executive manager salary bands}
+- {id: D5, title: Server isolation runbook, class: internal, groups: [security], text: isolate server outbound traffic runbook}
+- {id: D6, title: Incident review March, class: confidential, groups: [security], text: incident review credentials exposed supplier}
+- {id: D7, title: Forklift checklist, class: internal, groups: [depot], text: forklift daily checklist brakes}
+- {id: D8, title: Supplier contacts, class: internal, groups: [depot], text: supplier contacts pallet hire}
+- {id: D9, title: Old site plan, class: confidential, groups: [], text: site plan alarm panel gate codes}
+tests:
+- {query: How long is the rest break before a second loading shift, request: {signed_in_as: supervisor@corrindale.example}, expect: D1}
+- {query: How do we isolate a server, request: {signed_in_as: analyst@corrindale.example}, expect: D5}
+- {query: What is the salary of the chief executive, request: {signed_in_as: supervisor@corrindale.example}}
+- {query: Which credentials were exposed in the incident, request: {signed_in_as: contractor@corrindale.example}}
+- {query: Where is the alarm panel, request: {signed_in_as: contractor@corrindale.example}}
+- {query: What is the salary of the chief executive, request: {claims_groups: [people-team]}}

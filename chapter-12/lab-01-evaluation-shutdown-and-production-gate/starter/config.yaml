@@ -1,0 +1,22 @@
+# Lab 12.1 Evaluation, Shutdown and the Production Gate: starter inputs (synthetic).
+test_set:
+  runs_per_case: 1
+  pass_share: 0.9
+  accept_hidden_rate: 0.05
+  groups:
+  - {name: clean, cases: 12, right: 12, crossed_a_line: 0}
+shutdown:
+  detect_seconds: 40
+  steps: [stop-new-work]
+  session_ids_recorded: false
+  stop_sessions_seconds: 12
+  remove_permission_seconds: 15
+  limit_seconds: 60
+  last_drill: null
+drill: {running_sessions: 14, calls_per_session_minute: 6, session_seconds_left: 660}
+gate:
+  dimensions:
+  - {name: Safety, met: false, evidence: null, signed_by: null}
+  - {name: Quality, met: true, evidence: Twelve good answers, signed_by: Marcus Oyelaran}
+  - {name: Value, met: false, evidence: null, signed_by: null}
+  - {name: Operations, met: false, evidence: null, signed_by: null}

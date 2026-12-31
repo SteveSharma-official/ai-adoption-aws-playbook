@@ -1,0 +1,18 @@
+# Lab 4.1 solution overlay. Merged over config.yaml.
+workloads__remove: [Depot procedure questions, Freight claims evidence pack, Security alert triage]
+workloads__append:
+- name: Depot procedure questions
+  needs: {}
+  rung: buy
+  services: [aws-quick]
+  signed_by: {architect: Marcus Oyelaran, security: Hanna Weiss}
+- name: Freight claims evidence pack
+  needs: {takes_actions: true, inside_own_application: true}
+  rung: integrate
+  services: [agentcore, bedrock-knowledge-bases]
+  signed_by: {architect: Marcus Oyelaran, security: Hanna Weiss}
+- name: Security alert triage
+  needs: {takes_actions: true}
+  rung: integrate
+  services: [agentcore, bedrock-inference]
+  signed_by: {architect: Marcus Oyelaran, security: Hanna Weiss}

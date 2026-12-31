@@ -1,0 +1,22 @@
+# Lab 0.1 Starting Assessment: starter inputs (synthetic).
+workload:
+  name: secops-alert-triage
+  problem: Analysts spend about 20 minutes gathering context on each security alert
+  owner: Cloud engineering team
+placement:
+  service: agentcore
+  account: corrindale-prod-data
+  environment: production
+  region: ap-southeast-2
+role:
+  name: legacy-integration-2021
+  created_for: warehouse-integration
+  statements:
+  - sid: LegacyRead
+    actions: ["s3:*"]
+    resources: ["*"]
+  permissions_boundary: null
+limits: {}
+log_destination: null
+risks:
+- {asi: ASI03, risk: The role reads data the agent never needed, control: A role written for this agent}

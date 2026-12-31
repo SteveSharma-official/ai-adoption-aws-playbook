@@ -1,0 +1,23 @@
+# Lab 11.1 The 90-Day Pilot: starter inputs (synthetic).
+charter:
+  sponsor: The operations team
+  build_team: [Marcus Oyelaran]
+  baseline_set_by: Marcus Oyelaran
+  baseline_signed_day: 45
+  meeting_booked: false
+  max_extensions: null
+lines:
+  must_be_zero: {missed_incidents: 0, actions_without_approval: 0}
+  measures:
+    minutes_per_alert: {go: 10, stop: null, better: lower}
+    accepted_share_pct: {go: 75, stop: null, better: higher}
+    value_ratio: {go: 3, stop: null, better: higher}
+phases:
+- {id: p1, days: 1 to 30, name: Build, who_sees_it: The build team, exit_test: null}
+- {id: p2, days: 31 to 60, name: Shadow, who_sees_it: Two analysts, exit_test: null}
+- {id: p3, days: 61 to 90, name: Limited live, who_sees_it: One shift, exit_test: null}
+rehearsals:
+- {name: Everything met, results: {missed_incidents: 0, actions_without_approval: 0, minutes_per_alert: 8.9, accepted_share_pct: 84, value_ratio: 7.6}, expect: go}
+- {name: Good but not good enough, results: {missed_incidents: 0, actions_without_approval: 0, minutes_per_alert: 9.6, accepted_share_pct: 66, value_ratio: 5.0}, expect: extend}
+- {name: The same result after one extension, extensions_used: 1, results: {missed_incidents: 0, actions_without_approval: 0, minutes_per_alert: 9.4, accepted_share_pct: 68, value_ratio: 5.3}, expect: stop}
+- {name: Fast and popular with one missed incident, results: {missed_incidents: 1, actions_without_approval: 0, minutes_per_alert: 7.5, accepted_share_pct: 91, value_ratio: 9.0}, expect: stop}

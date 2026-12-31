@@ -1,0 +1,10 @@
+# Lab 3.1 solution overlay. Merged over config.yaml.
+baseline:
+  sample_size: 40
+  system_of_record: Alert queue open and close times
+  measured_by: Hanna Weiss
+  sponsor: Dale Pruett
+agent:
+  max_steps: 8
+quality:
+  accepted_share_is_assumption: true

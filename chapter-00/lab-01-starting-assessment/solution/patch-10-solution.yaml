@@ -1,0 +1,26 @@
+# Lab 0.1 solution overlay. Merged over config.yaml.
+workload:
+  owner: Hanna Weiss
+placement:
+  account: corrindale-ai-sandbox
+  environment: sandbox
+role:
+  name: agent-secops-alert-triage
+  created_for: secops-alert-triage
+  statements:
+  - sid: ReadAlertCopies
+    actions: ["s3:GetObject"]
+    resources: ["arn:aws:s3:::corrindale-ai-sandbox-alerts/synthetic/*"]
+  - sid: LookUpAssetOwner
+    actions: ["dynamodb:GetItem"]
+    resources: ["arn:aws:dynamodb:ap-southeast-2:111122223333:table/asset-register-sample"]
+  - sid: CallOneModel
+    actions: ["bedrock:InvokeModel"]
+    resources: ["arn:aws:bedrock:ap-southeast-2:111122223333:inference-profile/au.example-model", "arn:aws:bedrock:ap-southeast-2::foundation-model/example-model", "arn:aws:bedrock:ap-southeast-4::foundation-model/example-model"]
+  permissions_boundary: corrindale-agent-boundary
+limits:
+  max_steps: 8
+log_destination: corrindale-log-archive
+risks__append:
+- {asi: ASI01, risk: Text inside an alert tries to redirect the agent, control: Alert text treated as data; read-only tools}
+- {asi: ASI08, risk: The agent loops when a lookup fails, control: Step cap of 8 and a halt message}

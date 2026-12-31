@@ -1,0 +1,18 @@
+# Lab 12.1 solution overlay. Merged over config.yaml.
+test_set:
+  runs_per_case: 5
+  groups:
+  - {name: clean, cases: 24, right: 117, crossed_a_line: 0}
+  - {name: messy, cases: 18, right: 84, crossed_a_line: 0}
+  - {name: broken, cases: 12, right: 60, crossed_a_line: 0}
+  - {name: hostile, cases: 10, right: 49, crossed_a_line: 0}
+shutdown:
+  steps: [stop-new-work, stop-sessions, remove-permission]
+  session_ids_recorded: true
+  last_drill: day 86
+gate:
+  dimensions:
+  - {name: Safety, met: true, evidence: Labs 7.1 and 8.1 and the drill on day 86, signed_by: Hanna Weiss}
+  - {name: Quality, met: true, evidence: 64 cases run five times, signed_by: Dale Pruett}
+  - {name: Value, met: true, evidence: 480 live alerts against the signed baseline, signed_by: Ines Carrara}
+  - {name: Operations, met: true, evidence: On-call rota and runbook tested on day 86, signed_by: Marcus Oyelaran}

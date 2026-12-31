@@ -1,0 +1,13 @@
+# Lab 14.1 Clinical Authority and the Discharge Draft: starter inputs (synthetic).
+record:
+- {id: r1, text: Admitted with pneumonia, stated_by_clinician: true, must_appear: true}
+- {id: r2, text: No known allergies, exact: true, must_appear: true}
+- {id: r3, text: Chest drain inserted on day 2 and removed on day 4, stated_by_clinician: true, must_appear: true}
+- {id: r4, text: "Doxycycline 100 mg twice a day, 3 days left", exact: true, stated_by_clinician: true, must_appear: true}
+- {id: r5, text: See the GP in one week, stated_by_clinician: true, must_appear: true}
+draft:
+- {id: d1, text: Admitted with pneumonia, type: diagnosis, source: r1}
+- {id: d2, text: Allergic to penicillin, type: allergy, source: null}
+- {id: d4, text: "Doxycycline 100 mg once a day, 3 days left", type: treatment, source: r4}
+- {id: d5, text: See the GP in one week, type: follow-up, source: r5}
+signing: {agent_can_write_to_record: true, shows_source_beside_line: false, signed_by: Ward team}

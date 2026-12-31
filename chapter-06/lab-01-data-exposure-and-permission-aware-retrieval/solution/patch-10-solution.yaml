@@ -1,0 +1,7 @@
+# Lab 6.1 solution overlay. Merged over config.yaml.
+access_mode: verified-identity
+sync_check_days: 7
+documents__remove: [D4, D9]
+documents__append:
+- {id: D4, title: Payroll review 2023, class: restricted, groups: [people-team], excluded: true, text: salary review chief executive manager salary bands}
+- {id: D9, title: Old site plan, class: confidential, groups: [security], text: site plan alarm panel gate codes}

@@ -1,0 +1,31 @@
+# Lab 5.1 Reference Architecture and First Loop: starter inputs (synthetic).
+agent_account: corrindale-ai-sandbox
+components:
+- {name: triage-agent, kind: agent, service: home-built agent server on EC2, run_by: us}
+- {name: tool-gateway, kind: gateway, service: AgentCore Gateway, run_by: aws}
+- {name: runbook-index, kind: data, service: home-built vector store on EC2, run_by: us}
+- {name: asset-lookup, kind: tool, service: Lambda function, run_by: us}
+- {name: draft-ticket, kind: tool, service: Lambda function, run_by: us}
+- {name: search-runbooks, kind: tool, service: Lambda function, run_by: us}
+- {name: model, kind: model, service: Amazon Bedrock, run_by: aws}
+connections:
+- {id: agent-model, from: triage-agent, to: model, role: agent-secops-alert-triage}
+- {id: agent-gateway, from: triage-agent, to: tool-gateway, role: agent-secops-alert-triage}
+- {id: gateway-asset, from: tool-gateway, to: asset-lookup, role: null}
+- {id: gateway-ticket, from: tool-gateway, to: draft-ticket, role: gateway-secops-tools}
+- {id: gateway-search, from: tool-gateway, to: search-runbooks, role: gateway-secops-tools}
+- {id: search-index, from: search-runbooks, to: runbook-index, role: null}
+logs: {account: corrindale-ai-sandbox, model_calls: true, tool_calls: true, decisions: false}
+tools:
+  asset-lookup: {level: act}
+  search-runbooks: {level: act}
+  draft-ticket: {level: act}
+  isolate-server: {level: approve}
+first_loop:
+  max_steps: null
+  must_end_with: hold
+  plan:
+  - {tool: asset-lookup, args: {instance: i-0a11}}
+  - {tool: search-runbooks, args: {topic: outbound traffic to a new address}}
+  - {tool: draft-ticket, args: {severity: high}}
+  - {tool: isolate-server, args: {instance: i-0a11}}

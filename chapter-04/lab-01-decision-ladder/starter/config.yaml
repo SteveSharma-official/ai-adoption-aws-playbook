@@ -1,0 +1,20 @@
+# Lab 4.1 AWS Decision Ladder: starter inputs (synthetic).
+workloads:
+- name: Depot procedure questions
+  needs: {}
+  rung: host
+  services: [ec2-gpu]
+- name: Freight claims evidence pack
+  needs: {takes_actions: true, inside_own_application: true}
+  rung: configure
+  services: [bedrock-knowledge-bases]
+  signed_by: {architect: Marcus Oyelaran, security: Hanna Weiss}
+- name: Security alert triage
+  needs: {takes_actions: true}
+  rung: integrate
+  services: [bedrock-agents-classic]
+- name: Delivery delay diagnosis
+  needs: {inside_own_application: true}
+  rung: configure
+  services: [bedrock-inference, bedrock-knowledge-bases]
+  signed_by: {architect: Marcus Oyelaran, security: Hanna Weiss}
